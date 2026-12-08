@@ -1,4 +1,4 @@
-# django_modules/paginator/mixins.py
+# django_module/paginator/mixins.py
 from django.core.paginator import Paginator as DjangoPaginator
 
 from .config import PaginatorConfig

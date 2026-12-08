@@ -1,4 +1,4 @@
-# django_modules/paginator/utils/__init__.py
+# django_module/paginator/utils/__init__.py
 
 
 # Валидаторы

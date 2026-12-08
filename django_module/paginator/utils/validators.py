@@ -1,4 +1,4 @@
-# django_modules/paginator/utils/validators.py
+# django_module/paginator/utils/validators.py
 
 
 from django.core.paginator import EmptyPage, PageNotAnInteger

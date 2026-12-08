@@ -18,7 +18,7 @@
 ## Состав
 
 ```text
-django_modules/paginator/
+django_module/paginator/
 ├── config.py             # PaginatorConfig
 ├── mixins.py             # PaginationMixin
 ├── utils/validators.py   # PaginatorValidators
@@ -35,13 +35,13 @@ django_modules/paginator/
 Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-paginator @ git+https://github.com/Vlad-Korolev/django-module-paginator.git@v1.0.1"
+pip install "django-module-paginator @ git+https://github.com/Vlad-Korolev/django-module-paginator.git@v2.0.0"
 ```
 
 Пакет самодостаточен: локальная папка и остальные модули не нужны.
 
 ```python
-INSTALLED_APPS += ["django_modules.paginator"]
+INSTALLED_APPS += ["django_module.paginator"]
 ```
 
 CSS:
@@ -57,7 +57,7 @@ CSS использует Bootstrap-переменные и опциональн�
 
 ```python
 from django.views.generic import ListView
-from django_modules.paginator import PaginationMixin
+from django_module.paginator import PaginationMixin
 
 class PrefixListView(PaginationMixin, ListView):
     model = Prefix
@@ -144,7 +144,7 @@ pytest tests/test_paginator.py
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.paginator...` → `django_modules.paginator...`.
+Импорты: `apps.extensions.paginator...` → `django_module.paginator...`.
 
 Старые пути шаблонов:
 

@@ -1,6 +1,6 @@
-# django_modules/paginator/__init__.py
+# django_module/paginator/__init__.py
 """Пагинация: конфигурация, миксин и валидаторы параметров."""
-__version__ = "1.0.1"
+__version__ = "2.0.0"
 
 
 from .config import PaginatorConfig

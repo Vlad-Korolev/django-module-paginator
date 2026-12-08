@@ -1,4 +1,4 @@
-# django_modules/paginator/apps.py
+# django_module/paginator/apps.py
 """AppConfig расширения paginator."""
 
 from django.apps import AppConfig
@@ -6,7 +6,7 @@ from django.apps import AppConfig
 
 class PaginatorAppConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "django_modules.paginator"
+    name = "django_module.paginator"
     label = "paginator"
     verbose_name = "Пагинация"
 

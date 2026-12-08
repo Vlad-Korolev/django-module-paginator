@@ -1,4 +1,4 @@
-# django_modules/paginator/config.py
+# django_module/paginator/config.py
 
 """
 Конфигурация пагинатора для приложения paginator.

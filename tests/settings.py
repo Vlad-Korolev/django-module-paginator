@@ -7,7 +7,7 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.staticfiles",
-    "django_modules.paginator",
+    "django_module.paginator",
 ]
 
 MIDDLEWARE = []
