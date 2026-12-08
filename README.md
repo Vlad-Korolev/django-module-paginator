@@ -32,16 +32,13 @@ django_modules/paginator/
 
 ## Установка
 
-```bash
-# только этот модуль, без остальных
-pip install -e "D:\Vlad\Projects\Python\django-modules\paginator"
-```
-
-Или из git:
+Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-paginator @ git+https://github.com/Vlad-Korolev/django-module-paginator.git@v1.0.0"
+pip install "django-module-paginator @ git+https://github.com/Vlad-Korolev/django-module-paginator.git@v1.0.1"
 ```
+
+Пакет самодостаточен: локальная папка и остальные модули не нужны.
 
 ```python
 INSTALLED_APPS += ["django_modules.paginator"]
@@ -60,26 +57,17 @@ CSS использует Bootstrap-переменные и опциональн�
 
 ```python
 from django.views.generic import ListView
-from django_modules.filters import FilterMixin
 from django_modules.paginator import PaginationMixin
 
-class PrefixListView(FilterMixin, PaginationMixin, ListView):
+class PrefixListView(PaginationMixin, ListView):
     model = Prefix
     template_name = "ipam/prefix_list.html"
     paginate_by = 25
     paginate_mode = "htmx"
     paginate_target = "#list-table-container"
-
-    def get(self, request, *args, **kwargs):
-        if response := self.handle_filters(request):
-            return response
-        resolved = self.resolve_filters()
-        self.object_list = self.apply_filters(self.get_queryset(), resolved)
-        self.add_paginator(self.object_list)
-        return self.render_to_response(self.get_context_data())
 ```
 
-Проще — вызвать `add_paginator()` в `get_context_data()`:
+`add_paginator()` вызывается в `get_context_data()`:
 
 ```python
 def get_context_data(self, **kwargs):
