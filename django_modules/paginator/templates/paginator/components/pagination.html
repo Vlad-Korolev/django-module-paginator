@@ -1,0 +1,12 @@
+{% comment %}
+django_modules/paginator/templates/paginator/components/pagination.html
+   Пагинация: выбор режима и вывод ссылок или HTMX-навигации.
+   Параметры: config
+   Слоты: —
+{% endcomment %}
+
+{% if config.mode == "htmx" %}
+  {% include "paginator/components/pagination-htmx.html" with config=config %}
+{% else %}
+  {% include "paginator/components/pagination-simple.html" with config=config %}
+{% endif %}

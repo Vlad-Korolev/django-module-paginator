@@ -1,0 +1,162 @@
+/* ============================================
+   django_modules/paginator — pagination.css
+   Стили пагинации: размер страницы, счётчик, номера страниц.
+   Зависимости: Bootstrap 5. Переменные --dm-* опциональны:
+   без них используются значения Bootstrap.
+   ============================================ */
+
+.pagination-black {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.pagination-black > .htmx-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.pagination-black .left-block,
+.pagination-black .right-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pagination-black .left-block {
+    margin-right: auto;
+}
+
+.pagination-black .per-page-block {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    color: var(--dm-ink-soft, var(--bs-secondary-color, #6c757d));
+    font-size: var(--dm-font-size-base, 1rem);
+    background: var(--dm-surface, var(--bs-body-bg, #fff));
+    border: 1px solid var(--dm-line, var(--bs-border-color, #dee2e6));
+    border-radius: var(--dm-radius, 0.5rem);
+}
+
+.pagination-black .per-page-block i {
+    color: var(--dm-ink-muted, var(--bs-secondary-color, #6c757d));
+}
+
+.pagination-black .page-size-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    padding: 0 0.35rem;
+    color: var(--dm-ink-soft, var(--bs-secondary-color, #6c757d));
+    font-size: var(--dm-font-size-sm, 0.875rem);
+    text-decoration: none;
+    border-radius: var(--dm-radius-sm, 0.375rem);
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.pagination-black .page-size-option:hover,
+.pagination-black .page-size-option.active {
+    color: var(--dm-ink-inverse, var(--bs-white, #fff));
+    background: var(--dm-ink-strong, var(--bs-dark, #212529));
+}
+
+.pagination-black .select-black {
+    width: auto;
+    min-width: 4.5rem;
+    padding: 0.2rem 1.6rem 0.2rem 0.5rem;
+    color: var(--dm-ink-soft, var(--bs-secondary-color, #6c757d));
+    background-color: var(--dm-surface, var(--bs-body-bg, #fff));
+    border-color: var(--dm-line, var(--bs-border-color, #dee2e6));
+    border-radius: var(--dm-radius-sm, 0.375rem);
+    font-size: var(--dm-font-size-base, 1rem);
+}
+
+.pagination-black .info-block {
+    padding: 0.375rem 1rem;
+    color: var(--dm-ink-soft, var(--bs-secondary-color, #6c757d));
+    font-size: var(--dm-font-size-base, 1rem);
+    background: var(--dm-surface-muted, var(--bs-tertiary-bg, #f8f9fa));
+    border-radius: var(--dm-radius, 0.5rem);
+}
+
+.pagination-black .pagination-wrapper {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    margin: 0;
+    list-style: none;
+    background: var(--dm-surface, var(--bs-body-bg, #fff));
+    border: 1px solid var(--dm-line, var(--bs-border-color, #dee2e6));
+    border-radius: var(--dm-radius-lg, 0.75rem);
+}
+
+.pagination-black .page-item {
+    list-style: none;
+}
+
+.pagination-black .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    color: var(--dm-ink-soft, var(--bs-secondary-color, #6c757d));
+    font-size: var(--dm-font-size-base, 1rem);
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    border-radius: var(--dm-radius-sm, 0.375rem);
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.pagination-black .page-item:not(.active):not(.disabled) .page-link:hover {
+    color: var(--dm-ink, var(--bs-body-color, #212529));
+    background: var(--dm-surface-muted, var(--bs-tertiary-bg, #f8f9fa));
+}
+
+.pagination-black .page-item.active .page-link {
+    color: var(--dm-ink-inverse, var(--bs-white, #fff));
+    font-weight: 500;
+    background: var(--dm-brand, var(--bs-primary, #0d6efd));
+    background: var(--dm-gradient-brand, var(--bs-primary, #0d6efd));
+}
+
+.pagination-black .page-item.disabled .page-link {
+    color: var(--dm-ink-soft, var(--bs-secondary-color, #6c757d));
+    opacity: 0.4;
+    cursor: default;
+}
+
+@media (max-width: 768px) {
+    .pagination-black {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagination-black .left-block {
+        justify-content: space-between;
+    }
+
+    .pagination-black .right-block {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagination-black .page-link {
+        transition: none;
+    }
+}

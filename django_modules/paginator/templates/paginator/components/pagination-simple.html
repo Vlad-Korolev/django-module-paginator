@@ -1,0 +1,72 @@
+{% comment %}
+django_modules/paginator/templates/paginator/components/pagination-simple.html
+   Обычная пагинация ссылками и выбор размера страницы.
+   Параметры: config
+   Слоты: —
+{% endcomment %}
+
+{% with c=config %}
+{% if c.is_paginated %}
+  <nav aria-label="Page navigation" class="pagination-black">
+    <div class="left-block">
+        <div class="per-page-block">
+            <i class="bi bi-table"></i>
+            <span>Показывать по:</span>
+            {% for option in c.per_page_options %}
+                <a class="page-size-option {% if c.per_page == option %}active{% endif %}"
+                   href="{{ c.page_url }}{% if '?' in c.page_url %}&{% else %}?{% endif %}page=1&per_page={{ option }}{% if c.sort %}&sort={{ c.sort }}{% endif %}">
+                    {{ option }}
+                </a>
+            {% endfor %}
+        </div>
+        <div class="info-block">
+            {{ c.page_obj.start_index }}–{{ c.page_obj.end_index }} из {{ c.paginator.count }}
+        </div>
+    </div>
+
+    <div class="right-block">
+      <ul class="pagination-wrapper mb-0">
+        {% if c.page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="{{ c.page_url }}{% if '?' in c.page_url %}&{% else %}?{% endif %}page={{ c.page_obj.previous_page_number }}&per_page={{ c.per_page }}{% if c.sort %}&sort={{ c.sort }}{% endif %}">
+              <i class="bi bi-chevron-left"></i>
+            </a>
+          </li>
+        {% else %}
+          <li class="page-item disabled">
+            <span class="page-link"><i class="bi bi-chevron-left"></i></span>
+          </li>
+        {% endif %}
+
+        {% for num in c.elided_page_range %}
+          {% if num == c.page_obj.number %}
+            <li class="page-item active">
+              <span class="page-link">{{ num }}</span>
+            </li>
+          {% elif num == c.paginator.ELLIPSIS %}
+            <li class="page-item disabled">
+              <span class="page-link">…</span>
+            </li>
+          {% else %}
+            <li class="page-item">
+              <a class="page-link" href="{{ c.page_url }}{% if '?' in c.page_url %}&{% else %}?{% endif %}page={{ num }}&per_page={{ c.per_page }}{% if c.sort %}&sort={{ c.sort }}{% endif %}">{{ num }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if c.page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="{{ c.page_url }}{% if '?' in c.page_url %}&{% else %}?{% endif %}page={{ c.page_obj.next_page_number }}&per_page={{ c.per_page }}{% if c.sort %}&sort={{ c.sort }}{% endif %}">
+              <i class="bi bi-chevron-right"></i>
+            </a>
+          </li>
+        {% else %}
+          <li class="page-item disabled">
+            <span class="page-link"><i class="bi bi-chevron-right"></i></span>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </nav>
+{% endif %}
+{% endwith %}
