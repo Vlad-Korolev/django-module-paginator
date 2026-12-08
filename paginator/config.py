@@ -1,4 +1,4 @@
-# django_module/paginator/config.py
+﻿# paginator/config.py
 
 """
 Конфигурация пагинатора для приложения paginator.
@@ -80,3 +80,4 @@ class PaginatorConfig:
             if value is not None:
                 result[field_name] = value
         return result
+

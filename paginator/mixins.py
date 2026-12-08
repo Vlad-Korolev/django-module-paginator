@@ -1,4 +1,4 @@
-# django_module/paginator/mixins.py
+﻿# paginator/mixins.py
 from django.core.paginator import Paginator as DjangoPaginator
 
 from .config import PaginatorConfig
@@ -97,3 +97,4 @@ class PaginationMixin:
                 if len(self._pagination_configs) == 1:
                     context["items"] = config.page_obj
         return context
+

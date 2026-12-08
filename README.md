@@ -1,7 +1,6 @@
-# paginator — пагинация
+﻿# paginator — пагинация
 
-
-> Самостоятельный пакет и отдельный git-репозиторий. Остальные модули не нужны.
+> Готовое к копированию Django-приложение: папка `paginator/` копируется в `apps/modules/paginator/`.
 
 Единая пагинация списков: размер страницы, счётчик, номера страниц и переходы
 в двух режимах — HTMX (без перезагрузки) и обычные ссылки.
@@ -18,7 +17,7 @@
 ## Состав
 
 ```text
-django_module/paginator/
+paginator/
 ├── config.py             # PaginatorConfig
 ├── mixins.py             # PaginationMixin
 ├── utils/validators.py   # PaginatorValidators
@@ -30,34 +29,35 @@ django_module/paginator/
 └── static/paginator/css/pagination.css
 ```
 
-## Установка
+## Копирование в проект
 
-Установка из публичного git-репозитория (тег `v1.0.1`):
+Скопируйте папку `paginator/` из этого репозитория в `apps/modules/paginator/`
+проекта:
 
-```bash
-pip install "django-module-paginator @ git+https://github.com/Vlad-Korolev/django-module-paginator.git@v2.0.0"
+```powershell
+Copy-Item -Recurse ".\paginator" "D:\path\to\project\apps\modules\paginator"
 ```
 
-Пакет самодостаточен: локальная папка и остальные модули не нужны.
+`apps/modules/__init__.py` — пустой файл (создайте, если его нет).
 
 ```python
-INSTALLED_APPS += ["django_module.paginator"]
+INSTALLED_APPS += ["apps.modules.paginator"]
 ```
 
-CSS:
+Импорты в проекте:
 
-```django
-<link href="{% static 'paginator/css/pagination.css' %}" rel="stylesheet">
+```python
+from apps.modules.paginator import ...
 ```
 
-CSS использует Bootstrap-переменные и опциональные `--dm-*`; без них
-пагинация выглядит как стандартная Bootstrap.
+`AppConfig.name` вычисляется через `__package__`, поэтому приложение работает
+по любому пути: важно, чтобы импорт и запись в `INSTALLED_APPS` совпадали.
 
 ## Использование
 
 ```python
 from django.views.generic import ListView
-from django_module.paginator import PaginationMixin
+from apps.modules.paginator import PaginationMixin
 
 class PrefixListView(PaginationMixin, ListView):
     model = Prefix
@@ -139,12 +139,13 @@ def get_context_data(self, **kwargs):
 ## Тесты
 
 ```bash
+pip install -r requirements-dev.txt
 pytest tests/test_paginator.py
 ```
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.paginator...` → `django_module.paginator...`.
+Импорты: `apps.extensions.paginator...` → `apps.modules.paginator...`.
 
 Старые пути шаблонов:
 
@@ -155,8 +156,16 @@ pytest tests/test_paginator.py
 | `paginator/htmx/loader.html` | `paginator/blocks/loader.html` |
 | `paginator/simple/pagination.html` | `paginator/components/pagination-simple.html` |
 
+## Обновление копии
+
+1. Возьмите новый тег в этом репозитории.
+2. Сравните папку модуля с копией в проекте.
+3. Перенесите изменения, сохранив локальные правки проекта.
+4. Обновите `UPSTREAM.md` в копии и прогоните тесты проекта.
+
 ## Ограничения
 
 - Миксин рассчитан на `TemplateView`-совместимый `get_context_data()`.
 - `mode="simple"` делает полную перезагрузку страницы.
 - Счётчик `start_index–end_index` требует непустую страницу.
+

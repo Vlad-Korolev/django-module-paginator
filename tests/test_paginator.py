@@ -5,7 +5,7 @@ from django.template.loader import render_to_string
 from django.test import RequestFactory
 from django.views.generic import TemplateView
 
-from django_module.paginator import (
+from paginator import (
     PaginationMixin,
     PaginatorConfig,
     PaginatorValidators,
